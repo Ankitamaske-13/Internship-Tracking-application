@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add Application | JobTracker</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #090e1a;
+            --card-glass: rgba(255, 255, 255, 0.03);
+            --accent-blue: #38bdf8;
+            --accent-purple: #818cf8;
+            --text-main: #f1f5f9;
+            --text-dim: #94a3b8;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+        }
+
+        /* Sidebar Navigation (Matches Dashboard) */
+        .sidebar {
+            width: 260px;
+            background: rgba(15, 23, 42, 0.8);
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand-logo {
+            font-weight: 700;
+            font-size: 1.5rem;
+            background: linear-gradient(to right, var(--accent-blue), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 50px;
+            text-decoration: none;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex-grow: 1;
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .form-container {
+            width: 100%;
+            max-width: 600px;
+            background: var(--card-glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 28px;
+            padding: 40px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .form-label {
+            color: var(--text-dim);
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            margin-left: 4px;
+        }
+
+        .form-control {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white !important;
+            border-radius: 14px;
+            padding: 14px;
+            transition: 0.3s;
+        }
+
+        .form-control:focus {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.15);
+        }
+
+        /* Modern Upload Zone */
+        .upload-zone {
+            border: 2px dashed rgba(255, 255, 255, 0.1);
+            border-radius: 18px;
+            padding: 40px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s;
+            background: rgba(255, 255, 255, 0.02);
+            margin-bottom: 25px;
+        }
+
+        .upload-zone:hover {
+            border-color: var(--accent-blue);
+            background: rgba(56, 189, 248, 0.04);
+        }
+
+        .upload-zone input { display: none; }
+
+        .upload-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            color: white;
+            border: none;
+            border-radius: 14px;
+            padding: 16px;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(56, 189, 248, 0.4);
+            color: white;
+        }
+
+        .btn-back {
+            color: var(--text-dim);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .btn-back:hover { color: white; }
+
+        .file-status {
+            font-size: 0.8rem;
+            color: var(--accent-blue);
+            margin-top: 8px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+<aside class="sidebar">
+    <a href="/dashboard-ui" class="brand-logo">InternshipTracker.ai</a>
+    <nav class="nav flex-column">
+        <a class="nav-link text-dim mb-2" href="/dashboard-ui">📊 Dashboard</a>
+        <a class="nav-link text-white mb-2" style="background: rgba(255,255,255,0.05); border-radius: 10px;" href="#">➕ Add New</a>
+        <a class="nav-link text-dim mb-2" href="#">📄 My Resumes</a>
+    </nav>
+</aside>
+
+<main class="main-content">
+    <div class="text-center mb-5">
+        <h2 class="fw-bold">New Application</h2>
+        <p class="text-dim">Log a new opportunity to your pipeline</p>
+    </div>
+
+    <div class="form-container">
+        <form id="applicationForm">
+            <div class="mb-4">
+                <label class="form-label">COMPANY NAME</label>
+                <input id="companyName" class="form-control" placeholder="e.g. Google, Stripe, Tesla" required>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label">ROLE / POSITION</label>
+                <input id="role" class="form-control" placeholder="e.g. Software Engineer Intern" required>
+            </div>
+
+            <label class="form-label">RESUME / CV</label>
+            <label class="upload-zone w-100">
+                <span class="upload-icon">📄</span>
+                <span class="d-block fw-bold">Click to upload PDF</span>
+                <span class="text-dim small">Maximum file size: 5MB</span>
+                <input id="fileInput" type="file" accept=".pdf" onchange="updateFileStatus()">
+                <div id="fileStatus" class="file-status"></div>
+            </label>
+
+            <button type="button" onclick="uploadApplication()" class="btn btn-submit w-100">🚀 Launch Application</button>
+            
+            <a href="/dashboard-ui" class="btn btn-back">
+                <span class="me-2">←</span> Back to Overview
+            </a>
+        </form>
+    </div>
+</main>
+
+<script>
+function updateFileStatus() {
+    const input = document.getElementById('fileInput');
+    const status = document.getElementById('fileStatus');
+    if (input.files.length > 0) {
+        status.innerHTML = "✓ " + input.files[0].name;
+    }
+}
+
+async function uploadApplication() {
+    let tokenValue = localStorage.getItem('jwtToken');
+    if (!tokenValue) { window.location.href = '/login'; return; }
+
+    let cleanToken = tokenValue.replace(/^"|"$/g, '');
+    if (tokenValue.startsWith('{')) {
+        cleanToken = JSON.parse(tokenValue).token;
+    }
+
+    const formData = new FormData();
+    formData.append("companyName", document.getElementById('companyName').value);
+    formData.append("role", document.getElementById('role').value);
+    formData.append("file", document.getElementById('fileInput').files[0]);
+
+    try {
+        const response = await fetch('/api/applications', {
+            method: 'POST',
+            headers: { 'Authorization': 'Bearer ' + cleanToken },
+            body: formData
+        });
+
+        if (response.ok) {
+            window.location.href = '/dashboard-ui';
+        } else {
+            alert("Upload failed. Please check your details.");
+        }
+    } catch (err) {
+        console.error(err);
+        alert("Server connection error.");
+    }
+}
+</script>
+
+</body>
+</html>
